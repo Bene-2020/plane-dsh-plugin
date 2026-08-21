@@ -58,9 +58,3 @@ Every summary and mutation carries a stable `projectContextId`. Client request i
 - Credentials are never persisted by the plugin.
 - Source code, terminal output, and full transcripts are outside the storage schema.
 - The browser receives only the project summary required by the panel.
-
-## Architecture decisions
-
-- [0001 — Floating panel slot](decisions/0001-panel-slot.md)
-- [0002 — External client bundle integration](decisions/0002-client-bundle-integration.md)
-- [0003 — Manual panel project resolution](decisions/0003-panel-project-resolution.md)

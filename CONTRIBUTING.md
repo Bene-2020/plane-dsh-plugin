@@ -33,7 +33,7 @@ The repository uses a pnpm workspace. Internal packages are private; the root pa
 - Preserve project-context isolation in every remote read and write.
 - Never add credentials, local database files, logs, packaged tarballs, or absolute workstation paths.
 - Use DSH semantic tokens and CSS Modules for client UI changes.
-- Update README, configuration docs, architecture decisions, and the changelog when behavior or public interfaces change.
+- Update the README, configuration or architecture documentation, and changelog when behavior or public interfaces change.
 
 ## Validation
 
@@ -56,7 +56,7 @@ A pull request should explain:
 - Tests that prove the change.
 - Any migration, configuration, security, or compatibility impact.
 
-Small, reviewable commits are preferred. Maintainers may ask for a focused follow-up or an architecture decision record when a change introduces a long-lived constraint.
+Small, reviewable commits are preferred. Maintainers may ask for a focused follow-up when a change introduces a long-lived constraint.
 
 ## License
 

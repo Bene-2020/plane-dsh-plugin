@@ -107,7 +107,7 @@ flowchart LR
   F --> G[全局悬浮面板]
 ```
 
-详细设计见[架构文档](docs/architecture.md)和[架构决策记录](docs/decisions/README.md)。
+详细设计见[架构文档](docs/architecture.md)。
 
 ## 开发
 

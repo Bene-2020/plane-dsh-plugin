@@ -107,7 +107,7 @@ flowchart LR
   F --> G[Global floating panel]
 ```
 
-See [Architecture](docs/architecture.md) and the [architecture decisions](docs/decisions/README.md) for the design rationale.
+See [Architecture](docs/architecture.md) for the design rationale.
 
 ## Development
 
