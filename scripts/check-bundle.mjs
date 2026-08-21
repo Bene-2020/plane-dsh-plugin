@@ -25,6 +25,8 @@ const requiredFiles = [
 const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const patch = readFileSync(join(root, "cordis.patch.yml"), "utf8");
 const output = join(root, "lib");
+const packEnv = { ...process.env, npm_config_ignore_scripts: "true" };
+delete packEnv.npm_config_dry_run;
 const forbiddenPathPatterns = [
   [root, "repository absolute path"],
   [/\/Users\//, "/Users/ path"],
@@ -89,7 +91,7 @@ try {
     {
       cwd: root,
       encoding: "utf8",
-      env: { ...process.env, npm_config_ignore_scripts: "true" },
+      env: packEnv,
     },
   );
   if (packed.status !== 0) {
@@ -134,6 +136,12 @@ try {
   const packedJson = JSON.parse(packedManifest.stdout);
   if (packedJson.name !== "plane-dsh-plugin" || packedJson.private) {
     throw new Error("packed manifest is not publishable plane-dsh-plugin");
+  }
+  if (packedJson.publishConfig?.access !== "public") {
+    throw new Error("packed manifest is not configured for public npm access");
+  }
+  if (packedJson.scripts?.prepare) {
+    throw new Error("packed manifest must not rebuild from source during consumer install");
   }
 
   console.log(`pack contract ok: ${archive}`);

@@ -26,42 +26,31 @@
 ## 环境要求
 
 - Node.js 22.19 或更高版本。
-- pnpm 10.34.5，或兼容的 pnpm 10 版本。
-- 支持外部 bundle、credentials、tools、client slots 和 Typert remote 的较新 DSH 版本。
+- `PATH` 中可用的 pnpm，用于 DSH 插件管理。
+- 支持外部 bundle、credentials、tools、client slots 和 Typert remote 的较新 `@deepseek-ai/dsh` 版本。
 - 一个 Plane workspace 和 API Key。
 
 ## 安装
 
-### 从 GitHub 安装
+将预构建的 npm 包安装到 DSH Web profile：
 
 ```sh
-dsh plugin --profile default add github:Bene-2020/plane-dsh-plugin
+npx @deepseek-ai/dsh plugin --profile web add plane-dsh-plugin
 ```
 
-pnpm 10 默认禁止依赖执行构建脚本。GitHub 安装需要运行本仓库的 `prepare` 来生成 bundle，因此请先审查源码，再将 pnpm 报错中给出的包名加入该 profile 的 `pnpm-workspace.yaml`，然后重新安装：
-
-```yaml
-allowBuilds:
-  plane-dsh-plugin: true
-```
-
-建议固定 commit，确保安装结果可复现：
-
-```sh
-dsh plugin --profile default add github:Bene-2020/plane-dsh-plugin#<commit-sha>
-```
+该 npm 包已经包含 host 和浏览器 bundle。安装时不会构建本仓库，也不需要配置 `allowBuilds`。
 
 ### 从本地源码安装
+
+仅在开发插件本身时使用这种方式：
 
 ```sh
 git clone https://github.com/Bene-2020/plane-dsh-plugin.git
 cd plane-dsh-plugin
 pnpm install --frozen-lockfile
 pnpm build
-dsh plugin --profile default add .
+npx @deepseek-ai/dsh plugin --profile web add .
 ```
-
-未来 npm 包发布后，可直接执行 `dsh plugin --profile default add plane-dsh-plugin` 安装预构建 bundle，不需要开放构建脚本权限。
 
 ## 配置
 
@@ -72,25 +61,20 @@ dsh plugin --profile default add .
 PLANE_API_KEY: "your-plane-api-key"
 ```
 
-然后在 `$DSH_HOME/profiles/default/cordis.patch.yml` 覆盖插件配置，填入自己的 workspace slug：
+然后在 `$DSH_HOME/profiles/web/cordis.patch.yml` 覆盖插件配置，填入自己的 workspace slug：
 
 ```yaml
-- insert:
-    - id: plane-dsh-plugin
-      name: plane-dsh-plugin
-      inject:
-        - credentials
-        - tools
-      config:
-        workspaceSlug: your-workspace-slug
-        planeBaseUrl: https://api.plane.so
-        planeMode: sdk
+- id: plane-dsh-plugin
+  config:
+    workspaceSlug: your-workspace-slug
+    planeBaseUrl: https://api.plane.so
+    planeMode: sdk
 ```
 
 使用同一个 profile 启动 DSH：
 
 ```sh
-dsh --profile default
+npx @deepseek-ai/dsh web
 ```
 
 当 Agent 首次进入尚未绑定的工作目录时，会询问要关联哪个 Plane 项目。DSH Web 中会出现悬浮按钮。全部配置项和排障方法见[配置文档](docs/configuration.md)。

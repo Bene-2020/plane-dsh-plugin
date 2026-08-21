@@ -28,6 +28,7 @@ describe("published DSH bundle contract", () => {
   it("uses one publishable package for host and client faces", () => {
     expect(manifest.name).toBe("plane-dsh-plugin");
     expect(manifest.private).not.toBe(true);
+    expect(manifest.publishConfig).toEqual({ access: "public" });
     expect(manifest.main).toBe("lib/index.js");
     expect(manifest.exports["./client"]).toBe("./lib/client.js");
     expect(manifest.exports["./typert"].default).toBe("./lib/typert.host.js");
@@ -40,6 +41,13 @@ describe("published DSH bundle contract", () => {
         "@deepseek-ai/dsh-client-ui-slots",
       ],
     });
+  });
+
+  it("builds before publishing without rebuilding on consumer install", () => {
+    expect(manifest.scripts.prepare).toBeUndefined();
+    expect(manifest.scripts.prepack).toContain("pnpm run build");
+    expect(manifest.scripts.prepublishOnly).toContain("pnpm test");
+    expect(manifest.scripts.prepublishOnly).toContain("pnpm run test:coverage");
   });
 
   it("loads the same package entry for host, Typert, and client discovery", () => {

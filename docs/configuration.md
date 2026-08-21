@@ -7,19 +7,14 @@
 The bundle contributes a loader row with the id `plane-dsh-plugin`. Override that row from the profile's own `cordis.patch.yml`; profile patches are applied after bundle defaults.
 
 ```yaml
-- insert:
-    - id: plane-dsh-plugin
-      name: plane-dsh-plugin
-      inject:
-        - credentials
-        - tools
-      config:
-        workspaceSlug: your-workspace-slug
-        planeBaseUrl: https://api.plane.so
-        planeMode: sdk
-        dbPath: ~/.dsh/plugins/ambient-project/ambient.sqlite
-        pollIntervalMs: 5000
-        autoCaptureDefault: true
+- id: plane-dsh-plugin
+  config:
+    workspaceSlug: your-workspace-slug
+    planeBaseUrl: https://api.plane.so
+    planeMode: sdk
+    dbPath: ~/.dsh/plugins/ambient-project/ambient.sqlite
+    pollIntervalMs: 5000
+    autoCaptureDefault: true
 ```
 
 | Option | Required | Default | Description |
@@ -45,7 +40,7 @@ An inherited `PLANE_API_KEY` environment variable takes precedence over the mana
 ## Verify the composed configuration
 
 ```sh
-dsh --profile default --dump-config
+npx @deepseek-ai/dsh --profile web --dump-config
 ```
 
 Look for a final `plane-dsh-plugin` row with your workspace slug. Then start DSH with the same profile.
@@ -59,10 +54,6 @@ The credential provider could not resolve `PLANE_API_KEY`. Check `$DSH_HOME/.cre
 ### The workspace contains no projects
 
 Confirm `workspaceSlug`, the API base URL, and that the Plane key can access the workspace.
-
-### GitHub installation fails during `prepare`
-
-pnpm 10 blocks dependency build scripts until explicitly allowed. Add `plane-dsh-plugin: true` under `allowBuilds` in the profile's `pnpm-workspace.yaml`, then repeat the install. Pin a trusted commit.
 
 ### The panel has no project
 
@@ -83,4 +74,4 @@ Project contexts are created when a working directory is bound. Let the agent ru
 - `pollIntervalMs`：Outbox 后台轮询间隔，默认 5000ms。
 - `autoCaptureDefault`：新绑定项目是否默认自动采集，默认开启。
 
-Plane Key 必须写入 `$DSH_HOME/.credentials.yaml` 的 `PLANE_API_KEY`，不要写入 Git、profile patch 或插件数据库。可用 `dsh --profile default --dump-config` 检查最终合成配置。
+Plane Key 必须写入 `$DSH_HOME/.credentials.yaml` 的 `PLANE_API_KEY`，不要写入 Git、profile patch 或插件数据库。可用 `npx @deepseek-ai/dsh --profile web --dump-config` 检查最终合成配置。

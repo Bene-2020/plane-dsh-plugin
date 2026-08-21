@@ -26,42 +26,31 @@ The plugin recognizes tasks, bugs, decisions, ideas, risks, milestones, plans, p
 ## Requirements
 
 - Node.js 22.19 or newer.
-- pnpm 10.34.5 or a compatible pnpm 10 release.
-- A recent DSH build with external bundles, credentials, tools, client slots, and Typert remote support.
+- pnpm available on `PATH` for DSH plugin management.
+- A recent `@deepseek-ai/dsh` release with external bundles, credentials, tools, client slots, and Typert remote support.
 - A Plane workspace and API key.
 
 ## Install
 
-### From GitHub
+Install the prebuilt npm package into DSH's Web profile:
 
 ```sh
-dsh plugin --profile default add github:Bene-2020/plane-dsh-plugin
+npx @deepseek-ai/dsh plugin --profile web add plane-dsh-plugin
 ```
 
-pnpm 10 blocks dependency build scripts by default. A GitHub install needs this repository's `prepare` script to build the bundle, so review the source, add the exact package key printed by pnpm to the profile's `pnpm-workspace.yaml`, and run the command again:
-
-```yaml
-allowBuilds:
-  plane-dsh-plugin: true
-```
-
-Pin a commit for reproducible installs:
-
-```sh
-dsh plugin --profile default add github:Bene-2020/plane-dsh-plugin#<commit-sha>
-```
+The npm package already contains the host and browser bundles. Installation does not build this repository or require an `allowBuilds` exception.
 
 ### From a local checkout
+
+Use this path only when developing the plugin itself:
 
 ```sh
 git clone https://github.com/Bene-2020/plane-dsh-plugin.git
 cd plane-dsh-plugin
 pnpm install --frozen-lockfile
 pnpm build
-dsh plugin --profile default add .
+npx @deepseek-ai/dsh plugin --profile web add .
 ```
-
-Once an npm package is published, users can install the prebuilt bundle with `dsh plugin --profile default add plane-dsh-plugin` and no build-script allowance.
 
 ## Configure
 
@@ -72,25 +61,20 @@ Store the Plane key in DSH credentials, never in `cordis.patch.yml`:
 PLANE_API_KEY: "your-plane-api-key"
 ```
 
-Then override the bundle row in `$DSH_HOME/profiles/default/cordis.patch.yml` with your workspace slug:
+Then override the bundle row in `$DSH_HOME/profiles/web/cordis.patch.yml` with your workspace slug:
 
 ```yaml
-- insert:
-    - id: plane-dsh-plugin
-      name: plane-dsh-plugin
-      inject:
-        - credentials
-        - tools
-      config:
-        workspaceSlug: your-workspace-slug
-        planeBaseUrl: https://api.plane.so
-        planeMode: sdk
+- id: plane-dsh-plugin
+  config:
+    workspaceSlug: your-workspace-slug
+    planeBaseUrl: https://api.plane.so
+    planeMode: sdk
 ```
 
 Start DSH with the same profile:
 
 ```sh
-dsh --profile default
+npx @deepseek-ai/dsh web
 ```
 
 The agent will offer Plane project binding when it first encounters an unbound working directory. The panel appears as a floating button in the DSH web UI. See [Configuration](docs/configuration.md) for every option and troubleshooting guidance.
