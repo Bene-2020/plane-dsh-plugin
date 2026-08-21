@@ -1,0 +1,18 @@
+{
+  "name": "@ambient/plane",
+  "version": "0.1.1",
+  "description": "Plane integration for Ambient Project Layer.",
+  "private": true,
+  "license": "MIT",
+  "author": "Wenyan Wei",
+  "repository": { "type": "git", "url": "git+https://github.com/Bene-2020/plane-dsh-plugin.git", "directory": "packages/plane" },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@ambient/core": "workspace:*",
+    "@ambient/storage": "workspace:*",
+    "@makeplane/plane-node-sdk": "^0.2.12"
+  }
+}

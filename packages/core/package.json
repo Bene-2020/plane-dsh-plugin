@@ -1,0 +1,30 @@
+{
+  "name": "@ambient/core",
+  "version": "0.1.1",
+  "description": "Shared project event types and capture rules for Ambient Project Layer.",
+  "private": true,
+  "license": "MIT",
+  "author": "Wenyan Wei",
+  "repository": { "type": "git", "url": "git+https://github.com/Bene-2020/plane-dsh-plugin.git", "directory": "packages/core" },
+  "type": "module",
+  "main": "lib/types/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/types/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "zod": "^3.25.20" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@ambient/storage",
+  "version": "0.1.1",
+  "description": "SQLite storage and Outbox implementation for Ambient Project Layer.",
+  "private": true,
+  "license": "MIT",
+  "author": "Wenyan Wei",
+  "repository": { "type": "git", "url": "git+https://github.com/Bene-2020/plane-dsh-plugin.git", "directory": "packages/storage" },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@ambient/core": "workspace:*"
+  }
+}

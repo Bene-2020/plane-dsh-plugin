@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // Resolve the @Remote boundary types of the workspace's host packages from
+    // source so Typert's host-face analysis sees the same declarations the
+    // packages register under packages/.
+    "paths": {
+      "@ambient/core": ["./packages/core/src/index.ts"],
+      "@deepseek-ai/dsh-typert-protocol": ["./packages/plugin/typert-protocol.d.ts"]
+    }
+  },
+  "references": [
+    { "path": "./packages/plugin" },
+    { "path": "./packages/core" }
+  ]
+}

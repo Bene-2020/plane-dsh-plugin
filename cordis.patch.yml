@@ -1,0 +1,22 @@
+# plane-dsh-plugin bundle patch: one package owns both the Cordis host face and
+# the browser client face. DSH scans this same loader entry's package manifest
+# for dsh.client and therefore must not receive a second client-only row.
+# Applied after dsh-base's insert; rows here override base rows by id, and the
+# profile's own cordis.patch.yml and any --patch overlays still come later.
+#
+# The package's own dsh.client manifest (platform: 'web') plus its
+# exports[./client] bundle is what the client-modules node half scans into
+# window.__DSH_BOOT__. The credentials/tools injections retain the BUG-010
+# runtime contract for Config and tool registration.
+- insert:
+    - id: plane-dsh-plugin
+      name: plane-dsh-plugin
+      inject:
+        - credentials
+        - tools
+      config:
+        # Replace this value in the profile's own cordis.patch.yml. Profile
+        # configuration is applied after bundle defaults.
+        workspaceSlug: your-workspace-slug
+        planeMode: sdk
+        planeBaseUrl: https://api.plane.so
