@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-08-21
+
 ### Added
 
 - Native DSH Cordis host plugin and browser client bundle.
@@ -16,3 +18,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Project-scoped reads and writes with stale-response and mutation-race protection.
 - Open-source repository documentation and community health files.
 - CI checks for build, package contract, tests, and coverage.
+
+[Unreleased]: https://github.com/Bene-2020/plane-dsh-plugin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Bene-2020/plane-dsh-plugin/releases/tag/v0.1.0
