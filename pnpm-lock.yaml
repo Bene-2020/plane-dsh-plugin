@@ -83,7 +83,7 @@ importers:
         version: link:../storage
       '@makeplane/plane-node-sdk':
         specifier: ^0.2.12
-        version: 0.2.12(typescript@6.0.3)
+        version: 0.2.13(typescript@6.0.3)
 
   packages/plugin:
     dependencies:
@@ -817,8 +817,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@makeplane/plane-node-sdk@0.2.12':
-    resolution: {integrity: sha512-gmlIGNxh1COf6JAcoCZ/v0hqIQW/PeStTfnYDtrVXxy8qu9t6L64GMT5uP1cs8mIGqFeFpELL/b/kdYOUnozSQ==}
+  '@makeplane/plane-node-sdk@0.2.13':
+    resolution: {integrity: sha512-IOdKBKtceXc/Am/CxKlHaaap4SGSVNMg3IzYL78SZVPOrho2HIUnUdAKpoVouMe96GnjKbmpdh+Bc4iEcKz/3A==}
     engines: {node: '>=20.0.0'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -2842,7 +2842,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@makeplane/plane-node-sdk@0.2.12(typescript@6.0.3)':
+  '@makeplane/plane-node-sdk@0.2.13(typescript@6.0.3)':
     dependencies:
       axios: 1.18.0
       ts-jest: 29.4.12(typescript@6.0.3)
